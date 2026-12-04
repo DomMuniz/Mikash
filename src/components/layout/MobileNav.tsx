@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { IconButton } from "@/components/ui/IconButton";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { Brand } from "./Brand";
 import { SidebarNav } from "./SidebarNav";
@@ -20,16 +21,16 @@ export function MobileNav() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={openMenu}
-        aria-label="Abrir menu de navegação"
-        aria-expanded={isOpen}
-        aria-controls="menu-mobile"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-background lg:hidden"
-      >
-        <MenuIcon className="h-6 w-6" />
-      </button>
+      <div className="lg:hidden">
+        <IconButton
+          label="Abrir menu de navegação"
+          onClick={openMenu}
+          aria-expanded={isOpen}
+          aria-controls="menu-mobile"
+        >
+          <MenuIcon className="h-6 w-6" />
+        </IconButton>
+      </div>
 
       {/* "open:flex" (e não "flex") evita que o menu apareça sempre: o <dialog> fechado precisa continuar com display:none. */}
       <dialog
@@ -45,14 +46,9 @@ export function MobileNav() {
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
           <Brand onClick={closeMenu} />
-          <button
-            type="button"
-            onClick={closeMenu}
-            aria-label="Fechar menu de navegação"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-background"
-          >
+          <IconButton label="Fechar menu de navegação" onClick={closeMenu}>
             <CloseIcon className="h-6 w-6" />
-          </button>
+          </IconButton>
         </div>
         <div className="flex-1 overflow-y-auto p-3">
           <SidebarNav onNavigate={closeMenu} />

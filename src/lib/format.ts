@@ -73,3 +73,9 @@ export function formatMonth(yearMonth: string, variant: "short" | "long" = "shor
   const date = new Date(`${yearMonth}-01T00:00:00Z`);
   return (variant === "short" ? monthShort : monthLong).format(date);
 }
+
+/** Fração com sinal explícito: 0.049 -> "+4,9%", -0.044 -> "−4,4%", 0 -> "0%". */
+export function formatSignedPercent(fraction: number): string {
+  const sign = fraction > 0 ? "+" : fraction < 0 ? "−" : "";
+  return `${sign}${percent.format(Math.abs(fraction))}`;
+}

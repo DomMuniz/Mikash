@@ -108,3 +108,29 @@ export function SettingsIcon(props: IconProps) {
     </BaseIcon>
   );
 }
+
+export function WalletIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3" y="6" width="18" height="14" rx="3" />
+      <path d="M7 6l8-3v3" />
+      <path d="M16 13h2" />
+    </BaseIcon>
+  );
+}
+
+export function ArrowDownLeftIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M17 7L7 17M17 17H7V7" />
+    </BaseIcon>
+  );
+}
+
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M7 17L17 7M7 7h10v10" />
+    </BaseIcon>
+  );
+}

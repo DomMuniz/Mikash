@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { cn } from "@/lib/cn";
+import { CategorySection } from "@/components/dashboard/CategorySection";
+import { EvolutionSection } from "@/components/dashboard/EvolutionSection";
+import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
+import { SummaryCards } from "@/components/dashboard/SummaryCards";
+import {
+  demoCategories,
+  demoCategoryExpenses,
+  demoMonthlyEvolution,
+  demoSummary,
+  demoTransactions,
+} from "@/data/demo";
+import { formatMonth } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Dashboard" };
-
-function Placeholder({ label, className }: { label: string; className?: string }) {
-  return (
-    <div
-      className={cn(
-        "flex items-center justify-center rounded-card border border-dashed border-line-strong bg-surface p-4 text-center text-sm text-muted",
-        className,
-      )}
-    >
-      {label}
-    </div>
-  );
-}
 
 export default function DashboardPage() {
   return (
@@ -22,25 +20,25 @@ export default function DashboardPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         <p className="mt-1 text-sm text-muted">
-          Visão geral das suas finanças. O conteúdo será construído nas próximas entregas.
+          Visão geral de {formatMonth(demoSummary.period, "long")}, com dados demonstrativos.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Placeholder label="Saldo (entrega 1.4)" className="h-28" />
-        <Placeholder label="Receitas (entrega 1.4)" className="h-28" />
-        <Placeholder label="Despesas (entrega 1.4)" className="h-28" />
-      </div>
+      <SummaryCards summary={demoSummary} />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Placeholder
-          label="Gráfico de evolução (entrega 1.5)"
-          className="h-72 lg:col-span-2"
+        <EvolutionSection data={demoMonthlyEvolution} className="lg:col-span-2" />
+        <CategorySection
+          expenses={demoCategoryExpenses}
+          categories={demoCategories}
+          period={demoSummary.period}
         />
-        <Placeholder label="Despesas por categoria (entrega 1.6)" className="h-72" />
       </div>
 
-      <Placeholder label="Movimentações recentes (entrega 1.7)" className="h-64" />
+      <RecentTransactions
+        transactions={demoTransactions}
+        categories={demoCategories}
+      />
     </div>
   );
 }
