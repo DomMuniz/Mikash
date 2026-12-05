@@ -13,11 +13,14 @@
   "env:test": "tsx --conditions=react-server scripts/test-env.ts",
   "db:migrate": "prisma migrate dev",
   "db:migrate:test": "tsx scripts/migrate-test-db.ts",
-  "schema:test": "tsx scripts/test-schema.ts"
+  "schema:test": "tsx scripts/test-schema.ts",
+  "auth:test": "tsx scripts/test-auth.ts"
 },
   "dependencies": {
+    "@better-auth/prisma-adapter": "1.7.29",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "better-auth": "1.7.29",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
