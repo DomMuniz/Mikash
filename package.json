@@ -3,15 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "postinstall": "prisma generate",
-    "db:test": "tsx scripts/test-database.ts",
-    "db:studio": "prisma studio",
-    "env:test": "tsx --conditions=react-server scripts/test-env.ts"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "postinstall": "prisma generate",
+  "db:test": "tsx scripts/test-database.ts",
+  "db:studio": "prisma studio",
+  "env:test": "tsx --conditions=react-server scripts/test-env.ts",
+  "db:migrate": "prisma migrate dev",
+  "db:migrate:test": "tsx scripts/migrate-test-db.ts",
+  "schema:test": "tsx scripts/test-schema.ts"
+},
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
