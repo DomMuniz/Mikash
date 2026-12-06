@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { BellIcon, PlusIcon } from "@/components/ui/icons";
+import { BellIcon, LogOutIcon, PlusIcon } from "@/components/ui/icons";
+import { signOutAction } from "@/server/actions/auth";
 import type { DemoUser } from "@/types/finance";
 import { Brand } from "./Brand";
 import { MobileNav } from "./MobileNav";
@@ -31,6 +32,11 @@ export function Header({ user }: { user: DemoUser }) {
           <BellIcon className="h-5 w-5" />
         </IconButton>
         <UserInfo user={user} />
+        <form action={signOutAction}>
+          <IconButton type="submit" label="Sair" variant="outline">
+            <LogOutIcon className="h-5 w-5" />
+          </IconButton>
+        </form>
       </div>
     </header>
   );
