@@ -11,10 +11,14 @@ import {
   demoTransactions,
 } from "@/data/demo";
 import { formatMonth } from "@/lib/format";
+import { requireUser } from "@/server/auth/session";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  // Defesa real: a sessão é validada no servidor (o proxy só vê se existe cookie).
+  await requireUser();
+
   return (
     <div className="space-y-6">
       <div>

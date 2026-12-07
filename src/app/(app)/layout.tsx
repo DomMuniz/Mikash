@@ -1,7 +1,18 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
-import { demoUser } from "@/data/demo";
+import { CurrentUserInfo } from "@/components/layout/CurrentUserInfo";
+import { UserInfoSkeleton } from "@/components/layout/UserInfoSkeleton";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
-  return <AppShell user={demoUser}>{children}</AppShell>;
+  return (
+    <AppShell
+      userInfo={
+        <Suspense fallback={<UserInfoSkeleton />}>
+          <CurrentUserInfo />
+        </Suspense>
+      }
+    >
+      {children}
+    </AppShell>
+  );
 }

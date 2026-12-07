@@ -1,15 +1,14 @@
 import type { ReactNode } from "react";
-import type { DemoUser } from "@/types/finance";
 import { DemoNotice } from "./DemoNotice";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 
 interface AppShellProps {
-  user: DemoUser;
+  userInfo: ReactNode;
   children: ReactNode;
 }
 
-export function AppShell({ user, children }: AppShellProps) {
+export function AppShell({ userInfo, children }: AppShellProps) {
   return (
     <div className="flex min-h-full flex-1 flex-col lg:pl-64">
       <a
@@ -19,7 +18,7 @@ export function AppShell({ user, children }: AppShellProps) {
         Pular para o conteúdo
       </a>
       <Sidebar />
-      <Header user={user} />
+      <Header userInfo={userInfo} />
       <DemoNotice />
       <main
         id="conteudo"
