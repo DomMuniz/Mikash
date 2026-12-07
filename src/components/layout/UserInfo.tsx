@@ -1,7 +1,7 @@
 import { Avatar } from "@/components/ui/Avatar";
-import type { DemoUser } from "@/types/finance";
+import type { UserSummary } from "@/types/user";
 
-export function UserInfo({ user }: { user: DemoUser }) {
+export function UserInfo({ user }: { user: UserSummary }) {
   return (
     <div className="flex items-center gap-3">
       <Avatar initials={user.initials} />

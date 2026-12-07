@@ -1,12 +1,12 @@
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { BellIcon, PlusIcon } from "@/components/ui/icons";
-import type { DemoUser } from "@/types/finance";
+import { BellIcon, LogOutIcon, PlusIcon } from "@/components/ui/icons";
+import { signOutAction } from "@/server/actions/auth";
 import { Brand } from "./Brand";
 import { MobileNav } from "./MobileNav";
-import { UserInfo } from "./UserInfo";
 
-export function Header({ user }: { user: DemoUser }) {
+export function Header({ userInfo }: { userInfo: ReactNode }) {
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
       <MobileNav />
@@ -30,7 +30,12 @@ export function Header({ user }: { user: DemoUser }) {
         >
           <BellIcon className="h-5 w-5" />
         </IconButton>
-        <UserInfo user={user} />
+        {userInfo}
+        <form action={signOutAction}>
+          <IconButton type="submit" label="Sair" variant="outline">
+            <LogOutIcon className="h-5 w-5" />
+          </IconButton>
+        </form>
       </div>
     </header>
   );

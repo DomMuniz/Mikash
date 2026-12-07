@@ -3,7 +3,6 @@ import type {
   CategoryExpense,
   Cents,
   DashboardSummary,
-  DemoUser,
   MonthlyEvolution,
   Transaction,
 } from "@/types/finance";
@@ -13,12 +12,6 @@ export const DEMO_DATA_NOTICE =
 
 /** Converte reais em centavos inteiros, só para facilitar a leitura dos dados abaixo. */
 const reais = (value: number): Cents => Math.round(value * 100);
-
-export const demoUser: DemoUser = {
-  name: "Usuário Demonstração",
-  email: "demo@mikash.app",
-  initials: "UD",
-};
 
 export const demoCategories: Category[] = [
   { id: "moradia", name: "Moradia", type: "expense" },

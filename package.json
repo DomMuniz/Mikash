@@ -3,15 +3,32 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "postinstall": "prisma generate",
+  "db:test": "tsx scripts/test-database.ts",
+  "db:studio": "prisma studio",
+  "env:test": "tsx --conditions=react-server scripts/test-env.ts",
+  "db:migrate": "prisma migrate dev",
+  "db:migrate:test": "tsx scripts/migrate-test-db.ts",
+  "db:seed": "tsx --conditions=react-server scripts/seed-demo.ts",
+  "schema:test": "tsx scripts/test-schema.ts",
+  "auth:test": "tsx scripts/test-auth.ts",
+  "test": "vitest run",
+  "test:watch": "vitest"
+},
   "dependencies": {
+    "@better-auth/prisma-adapter": "1.7.29",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-auth": "1.7.29",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -19,9 +36,21 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "dotenv": "18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true
   }
 }

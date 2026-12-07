@@ -6,14 +6,15 @@ O **Mikash** é uma aplicação web de gestão financeira pessoal, desenvolvida 
 
 O projeto busca oferecer uma experiência intuitiva, responsiva e acessível, permitindo que os usuários tenham uma visão mais clara de sua organização financeira.
 
-<sub>🚧 **Status: Em desenvolvimento** — O Mikash está em fase de construção. Algumas funcionalidades ainda não foram implementadas e os dados apresentados atualmente são demonstrativos.</sub>
+<sub>🚧 **Status: Em desenvolvimento** — As Sprints 01 (interface) e 02 (backend, autenticação e persistência) estão concluídas. O cadastro de movimentações ainda não existe: contas novas veem um dashboard vazio, e a conta de demonstração (criada pelo seed) mostra dados fictícios.</sub>
 
-## ✨ Funcionalidades planejadas
+## ✨ Funcionalidades
 
 - [x] Interface inicial e identidade visual.
-- [x] Dashboard com indicadores financeiros demonstrativos.
+- [x] Dashboard com resumo, evolução mensal, despesas por categoria e movimentações recentes.
 - [x] Layout responsivo e navegação.
-- [ ] Cadastro e autenticação de usuários.
+- [x] Cadastro e autenticação de usuários (e-mail e senha).
+- [x] Proteção de rotas e isolamento dos dados por usuário.
 - [ ] Gerenciamento de contas financeiras.
 - [ ] Cadastro e gerenciamento de receitas e despesas.
 - [ ] Gerenciamento de categorias.
@@ -25,73 +26,92 @@ O projeto busca oferecer uma experiência intuitiva, responsiva e acessível, pe
 
 ## 🛠️ Tecnologias utilizadas
 
-- [Next.js](https://nextjs.org/) — Framework React para aplicações web.
-- [React](https://react.dev/) — Biblioteca para construção de interfaces.
+- [Next.js 16](https://nextjs.org/) — App Router, Cache Components e React Compiler.
+- [React 19](https://react.dev/) — Interfaces.
 - [TypeScript](https://www.typescriptlang.org/) — Tipagem estática.
-- [Tailwind CSS](https://tailwindcss.com/) — Estilização da interface.
+- [Tailwind CSS 4](https://tailwindcss.com/) — Estilização.
+- [PostgreSQL](https://www.postgresql.org/) — Banco de dados relacional.
+- [Prisma ORM 7](https://www.prisma.io/) — Acesso ao banco e migrações (com o adaptador `pg`).
+- [Better Auth](https://www.better-auth.com/) — Autenticação por e-mail e senha.
+- [Zod](https://zod.dev/) — Validação de dados e do ambiente.
+- [Vitest](https://vitest.dev/) — Testes.
 
-**Tecnologias previstas para as próximas etapas:**
-
-- PostgreSQL — Banco de dados relacional.
-- Prisma ORM — Mapeamento objeto-relacional.
-- Zod — Validação de dados.
-
-## 🚀 Getting Started
-
-Para executar o projeto localmente, siga os passos abaixo.
+## 🚀 Como executar
 
 ### Pré-requisitos
 
-Certifique-se de ter instalado:
-
-- [Node.js](https://nodejs.org/)
-- npm (gerenciador de pacotes, incluído com o Node.js)
-- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) 20.19 ou superior (desenvolvido e testado com a 26.14) e npm.
+- [PostgreSQL](https://www.postgresql.org/) 18 (a versão mais recente suportada pelo Prisma 7).
+- [Git](https://git-scm.com/).
 
 ### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/DomMuniz/Mikash.git
-```
-
-### 2. Acesse a pasta do projeto
-
-```bash
 cd Mikash
 ```
 
-### 3. Instale as dependências
+### 2. Crie o usuário e os bancos no PostgreSQL
+
+Conecte como administrador (`psql -U postgres -h localhost`) e execute, trocando a senha:
+
+```sql
+CREATE ROLE mikash_app WITH LOGIN PASSWORD 'SUA_SENHA_AQUI' NOSUPERUSER NOCREATEROLE CREATEDB;
+CREATE DATABASE mikash_dev OWNER mikash_app;
+CREATE DATABASE mikash_test OWNER mikash_app;
+```
+
+- Use uma senha só com letras e números (caracteres especiais exigem codificação na URL).
+- `CREATEDB` é necessário só em desenvolvimento: o Prisma Migrate cria um banco temporário ("shadow").
+- `mikash_test` é usado apenas pelos testes.
+
+### 3. Configure as variáveis de ambiente
+
+**Faça isto antes do `npm install`:** o `postinstall` roda `prisma generate`, que lê a `DATABASE_URL`.
+
+```bash
+cp .env.example .env        # no PowerShell: Copy-Item .env.example .env
+```
+
+Preencha o `.env`:
+
+| Variável | Descrição |
+|---|---|
+| `DATABASE_URL` | Conexão com o banco de desenvolvimento (`mikash_dev`). |
+| `TEST_DATABASE_URL` | Conexão com o banco de testes. O nome do banco **precisa terminar em `_test`**. |
+| `BETTER_AUTH_SECRET` | Segredo para assinar cookies e tokens (mínimo de 32 caracteres). |
+| `BETTER_AUTH_URL` | Endereço do app (`http://localhost:3000` em desenvolvimento). |
+| `SEED_DEMO_PASSWORD` | Senha da conta de demonstração criada pelo seed (10 ou mais caracteres). |
+
+Para gerar o segredo:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+O arquivo `.env` **nunca** vai para o Git (só o `.env.example`).
+
+### 4. Instale as dependências
 
 ```bash
 npm install
 ```
 
-### 4. Inicie o servidor de desenvolvimento
+### 5. Aplique as migrações e crie a conta de demonstração
+
+```bash
+npm run db:migrate        # banco de desenvolvimento
+npm run db:migrate:test   # banco de testes
+npm run db:seed           # conta demo@example.com com dados fictícios
+```
+
+### 6. Inicie o servidor de desenvolvimento
 
 ```bash
 npm run dev
 ```
 
-### 5. Acesse a aplicação
-
-Abra [http://localhost:3000](http://localhost:3000) no navegador para visualizar o Mikash.
-
-O Next.js atualiza automaticamente a aplicação conforme os arquivos são modificados.
-
-## 📁 Estrutura do projeto
-
-A aplicação utiliza a estrutura do Next.js com App Router. Os principais arquivos e diretórios estão organizados dentro de `src/`.
-
-```text
-src/
-├── app/          # Rotas, layouts e estilos globais
-├── components/   # Componentes reutilizáveis
-├── data/         # Dados demonstrativos
-├── lib/          # Funções e utilitários
-└── types/        # Tipagens TypeScript
-```
-
-A estrutura poderá evoluir conforme novas funcionalidades forem implementadas.
+Abra [http://localhost:3000](http://localhost:3000). Entre com `demo@example.com` e a senha definida em `SEED_DEMO_PASSWORD`, ou crie uma conta em `/cadastro` (ela começa com o dashboard vazio).
 
 ## 🧪 Scripts disponíveis
 
@@ -101,22 +121,66 @@ A estrutura poderá evoluir conforme novas funcionalidades forem implementadas.
 | `npm run build` | Gera a versão de produção. |
 | `npm run start` | Inicia a aplicação em produção. |
 | `npm run lint` | Executa a verificação estática do código. |
+| `npm test` | Roda os testes (Vitest) no banco de testes. |
+| `npm run test:watch` | Roda os testes em modo contínuo. |
+| `npm run db:migrate` | Cria e aplica migrações no banco de desenvolvimento. |
+| `npm run db:migrate:test` | Aplica as migrações no banco de testes. |
+| `npm run db:seed` | Recria a conta de demonstração e confere os dados. |
+| `npm run db:studio` | Abre o Prisma Studio. |
+| `npm run db:test` · `env:test` · `schema:test` · `auth:test` | Verificações de conexão, ambiente, regras do banco e autenticação. |
 
-## 📚 Aprendendo Next.js
+O `npm install` também executa `prisma generate` (o cliente gerado fica em `src/generated/`, fora do Git).
 
-Este projeto utiliza o [Next.js](https://nextjs.org/) e foi iniciado com [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### Testes
 
-Para conhecer mais sobre o framework, consulte:
+```bash
+npm run db:migrate:test
+npm test
+```
 
-- [Documentação do Next.js](https://nextjs.org/docs) — Recursos e funcionalidades.
-- [Learn Next.js](https://nextjs.org/learn) — Tutorial interativo.
-- [Repositório oficial do Next.js](https://github.com/vercel/next.js).
+Os testes usam o banco `mikash_test`, cujo nome é conferido antes de qualquer escrita, e cobrem o **isolamento entre usuários**, as consultas do dashboard e as regras do banco.
+
+## 📁 Estrutura do projeto
+
+```text
+prisma/            # schema.prisma e migrações
+scripts/           # seed, testes de banco/ambiente/autenticação, migração do banco de testes
+tests/             # testes automatizados (Vitest)
+src/
+├── app/
+│   ├── (app)/     # área autenticada (shell + dashboard)
+│   ├── (auth)/    # telas /entrar e /cadastro
+│   └── api/auth/  # rota do Better Auth
+├── components/    # auth, charts, dashboard, layout e ui
+├── data/          # dados de referência usados pelo seed
+├── lib/           # funções puras (formatação, meses, regras)
+├── schemas/       # esquemas de validação (Zod)
+├── server/        # código só de servidor: env, db, auth, actions e queries
+├── types/         # tipagens TypeScript
+└── proxy.ts       # primeira barreira de autenticação
+```
+
+## 🔐 Arquitetura e segurança
+
+- **Isolamento por usuário em duas camadas.** (1) Toda consulta recebe o `userId` **da sessão** e filtra por ele (`src/server/queries`); registros de outra pessoa viram "não encontrado". (2) O banco usa chave estrangeira composta, então um lançamento não pode apontar para a categoria de outro usuário nem de tipo diferente.
+- **Regra de lint:** páginas e componentes não podem importar o banco (`@/server/db`); o acesso passa pela camada `src/server`.
+- **Autenticação.** Sessões no banco (7 dias), cookie `HttpOnly`. O `proxy.ts` só confere se há cookie (barreira otimista); a validação real acontece no servidor (`requireUser`), perto dos dados, inclusive nas Server Actions.
+- **Cache Components.** Leituras de sessão e de dados ficam dentro de `Suspense` / `loading.tsx`.
+- **Código de servidor** marcado com `server-only`, e variáveis de ambiente validadas na inicialização (os erros nunca exibem os valores).
+- **Cabeçalhos de segurança** (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) configurados em `next.config.ts`.
+- **Valores monetários** guardados em centavos (inteiros) e datas sem hora.
+
+## 📝 Pendências conhecidas
+
+- **Autenticação:** verificação de e-mail e recuperação de senha; limite de tentativas hoje em memória (vale para uma instância).
+- **Segurança:** `Content-Security-Policy` com nonce; Row-Level Security do PostgreSQL como reforço.
+- **Produto:** cadastro de movimentações e categorias; categorias padrão para contas novas; navegação por mês; contas bancárias e saldo inicial.
+- **Operação:** integração contínua (CI); definição da hospedagem (pool de conexões, `prisma generate` no pipeline, `BETTER_AUTH_URL` em https e segredo próprio de produção).
+- **Dependências:** o `overrides` do `effect` (correção de segurança) sai quando o Prisma 7 incluir a versão corrigida; avisos de peer do ESLint 10; migração futura para o Prisma 8; o Node 26 não consta na lista oficial do Prisma 7 (funciona nos testes do projeto).
 
 ## ☁️ Deploy
 
-A aplicação poderá ser publicada utilizando a [Vercel](https://vercel.com/), plataforma criada pelos desenvolvedores do Next.js.
-
-Consulte a [documentação de deploy do Next.js](https://nextjs.org/docs/app/building-your-application/deploying) para mais informações.
+A hospedagem ainda não foi definida. Antes de publicar, consulte a [documentação de deploy do Next.js](https://nextjs.org/docs/app/building-your-application/deploying) e atente-se às pendências de operação acima.
 
 ## 📌 Sobre o projeto
 

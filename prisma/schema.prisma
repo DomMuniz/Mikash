@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+// ───────────── Autenticação (esquema do Better Auth) ─────────────
+
+model User {
+  id            String   @id
+  name          String
+  email         String
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+
+  sessions     Session[]
+  accounts     Account[]
+  categories   Category[]
+  transactions Transaction[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ───────────── Domínio financeiro ─────────────
+
+model Category {
+  id        String          @id @default(uuid()) @db.Uuid
+  userId    String
+  name      String
+  type      TransactionType
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  // Alvo da chave estrangeira composta de Transaction (garante mesmo usuário e mesmo tipo).
+  @@unique([id, userId, type])
+  // Um usuário não repete o mesmo nome dentro do mesmo tipo.
+  @@unique([userId, type, name])
+  @@index([userId])
+  @@map("category")
+}
+
+model Transaction {
+  id          String          @id @default(uuid()) @db.Uuid
+  userId      String
+  categoryId  String          @db.Uuid
+  type        TransactionType
+  /// Centavos, sempre positivo (CHECK na migração); o sentido vem de `type`.
+  amount      Int
+  description String
+  date        DateTime        @db.Date
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Composta: a categoria precisa ser do mesmo usuário e do mesmo tipo.
+  // NoAction: a checagem ocorre ao fim do comando, depois da cascata que apaga os lançamentos.
+  category Category @relation(fields: [categoryId, userId, type], references: [id, userId, type], onDelete: NoAction)
+
+  @@index([userId, date(sort: Desc)])
+  @@index([userId, categoryId])
+  @@map("transaction")
+}
