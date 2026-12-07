@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { DemoNotice } from "./DemoNotice";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 
@@ -19,7 +18,6 @@ export function AppShell({ userInfo, children }: AppShellProps) {
       </a>
       <Sidebar />
       <Header userInfo={userInfo} />
-      <DemoNotice />
       <main
         id="conteudo"
         tabIndex={-1}
