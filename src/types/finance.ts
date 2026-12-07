@@ -43,9 +43,3 @@ export interface DashboardSummary {
   previousIncome: Cents;
   previousExpense: Cents;
 }
-
-export interface DemoUser {
-  name: string;
-  email: string;
-  initials: string;
-}
