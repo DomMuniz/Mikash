@@ -3,19 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-  "lint": "eslint",
-  "postinstall": "prisma generate",
-  "db:test": "tsx scripts/test-database.ts",
-  "db:studio": "prisma studio",
-  "env:test": "tsx --conditions=react-server scripts/test-env.ts",
-  "db:migrate": "prisma migrate dev",
-  "db:migrate:test": "tsx scripts/migrate-test-db.ts",
-  "schema:test": "tsx scripts/test-schema.ts",
-  "auth:test": "tsx scripts/test-auth.ts"
-},
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "db:test": "tsx scripts/test-database.ts",
+    "db:studio": "prisma studio",
+    "env:test": "tsx --conditions=react-server scripts/test-env.ts",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:test": "tsx scripts/migrate-test-db.ts",
+    "schema:test": "tsx scripts/test-schema.ts",
+    "auth:test": "tsx scripts/test-auth.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.29",
     "@prisma/adapter-pg": "7.10.1",
@@ -39,7 +41,8 @@
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "effect": "^3.22.1"
