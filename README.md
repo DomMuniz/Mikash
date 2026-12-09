@@ -172,7 +172,7 @@ src/
 
 ## 📝 Pendências conhecidas
 
-- **Autenticação:** verificação de e-mail e recuperação de senha; limite de tentativas hoje em memória (vale para uma instância).
+- **Autenticação:** verificação de e-mail e recuperação de senha; - **limite de tentativas** (as Server Actions de entrar e cadastrar chamam `auth.api` no servidor, que não passa pelo limitador do Better Auth: é preciso um limitador próprio antes de qualquer publicação).
 - **Segurança:** `Content-Security-Policy` com nonce; Row-Level Security do PostgreSQL como reforço.
 - **Produto:** cadastro de movimentações e categorias; categorias padrão para contas novas; navegação por mês; contas bancárias e saldo inicial.
 - **Operação:** integração contínua (CI); definição da hospedagem (pool de conexões, `prisma generate` no pipeline, `BETTER_AUTH_URL` em https e segredo próprio de produção).

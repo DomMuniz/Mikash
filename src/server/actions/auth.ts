@@ -7,6 +7,8 @@ import { z } from "zod";
 import type { AuthFormState } from "@/lib/auth-form";
 import { signInSchema, signUpSchema } from "@/schemas/auth";
 import { auth } from "@/server/auth/auth";
+import { db } from "@/server/db";
+import { ensureDefaultCategories } from "@/server/queries/categories";
 
 function field(formData: FormData, name: string): string {
   const value = formData.get(name);
@@ -82,8 +84,9 @@ export async function signUpAction(
     };
   }
 
+  let userId: string;
   try {
-    await auth.api.signUpEmail({
+    const result = await auth.api.signUpEmail({
       body: {
         name: parsed.data.name,
         email: parsed.data.email,
@@ -91,6 +94,7 @@ export async function signUpAction(
       },
       headers: await headers(),
     });
+    userId = result.user.id;
   } catch (error) {
     if (error instanceof APIError) {
       const code = String(error.body?.code ?? "");
@@ -103,6 +107,14 @@ export async function signUpAction(
       return { errors: { form: [message] }, values: { name, email } };
     }
     throw error;
+  }
+
+  // Categorias padrão (idempotente). Se falhar, a conta continua válida
+  // e a pessoa pode criar as categorias manualmente.
+  try {
+    await ensureDefaultCategories(db, userId);
+  } catch {
+    console.error("Não foi possível criar as categorias padrão da conta nova.");
   }
 
   redirect("/dashboard");
