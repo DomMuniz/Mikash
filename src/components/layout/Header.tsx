@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { IconButton } from "@/components/ui/IconButton";
 import { BellIcon, LogOutIcon, PlusIcon } from "@/components/ui/icons";
 import { signOutAction } from "@/server/actions/auth";
@@ -15,12 +15,11 @@ export function Header({ userInfo }: { userInfo: ReactNode }) {
       </div>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        {/* Ações ainda não implementadas (fora da Sprint 01): desabilitadas de propósito. */}
         <div className="hidden sm:block">
-          <Button disabled title="Disponível em breve">
+          <ButtonLink href="/movimentacoes/nova">
             <PlusIcon className="h-4 w-4" />
             Nova movimentação
-          </Button>
+          </ButtonLink>
         </div>
         <IconButton
           label="Notificações (disponível em breve)"
