@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { getRecentTransactions } from "@/lib/transactions";
 import type { Category, Transaction } from "@/types/finance";
@@ -27,14 +27,9 @@ export function RecentTransactions({
           title="Movimentações recentes"
           description="Entradas e saídas mais recentes"
           action={
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled
-              title="Disponível em breve"
-            >
+            <ButtonLink href="/movimentacoes" variant="ghost" size="sm">
               Ver todas
-            </Button>
+            </ButtonLink>
           }
         />
       </div>
